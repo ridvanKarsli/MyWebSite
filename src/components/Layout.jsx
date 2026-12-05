@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useLanguage } from '../i18n/LanguageContext';
+import { localizePath, stripLanguage } from '../i18n/paths';
 import { contact } from '../i18n/content';
 import Monogram from './Monogram';
 import { GitHubIcon, LinkedInIcon, MailIcon } from './Icons';
 
 function Navigation({ onNavigate }) {
-  const { t } = useLanguage();
+  const { t, path } = useLanguage();
   const items = [
-    { to: '/', label: t.nav.home, end: true },
-    { to: '/about', label: t.nav.about },
-    { to: '/projects', label: t.nav.projects },
-    { to: '/contact', label: t.nav.contact },
+    { to: path('/'), label: t.nav.home, end: true },
+    { to: path('/about'), label: t.nav.about },
+    { to: path('/projects'), label: t.nav.projects },
+    { to: path('/contact'), label: t.nav.contact },
   ];
   return (
     <nav className="site-nav" aria-label={t.nav.menu}>
@@ -28,15 +29,23 @@ function Navigation({ onNavigate }) {
   );
 }
 
+// Dil değiştirici gerçek bir bağlantıdır: botlar diğer dildeki sayfayı bu bağlantıdan da bulur.
 function LanguageSwitch() {
-  const { language, toggleLanguage, t } = useLanguage();
+  const { language, t } = useLanguage();
+  const { pathname } = useLocation();
+  const other = language === 'tr' ? 'en' : 'tr';
   return (
-    <button type="button" className="lang-switch" onClick={toggleLanguage} title={t.nav.switchLanguage}>
+    <Link
+      to={localizePath(stripLanguage(pathname), other)}
+      className="lang-switch"
+      hrefLang={other}
+      title={t.nav.switchLanguage}
+    >
       <span aria-hidden="true" className={language === 'tr' ? 'is-active' : ''}>TR</span>
       <span aria-hidden="true" className="lang-switch__sep">/</span>
       <span aria-hidden="true" className={language === 'en' ? 'is-active' : ''}>EN</span>
       <span className="visually-hidden">{t.nav.switchLanguage}</span>
-    </button>
+    </Link>
   );
 }
 
@@ -66,7 +75,7 @@ function ProfileLinks() {
 }
 
 export default function Layout() {
-  const { t } = useLanguage();
+  const { t, path } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
 
@@ -83,7 +92,7 @@ export default function Layout() {
 
       <aside className="sidebar">
         <div className="sidebar__top">
-          <Link to="/" className="identity" aria-label="Rıdvan Şevki Karslı">
+          <Link to={path('/')} className="identity">
             <Monogram />
             <span className="identity__text">
               <span className="identity__name">Rıdvan Şevki Karslı</span>

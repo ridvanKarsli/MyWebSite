@@ -10,9 +10,15 @@ export const contact = {
 
 const tr = {
   meta: {
-    homeTitle: 'Rıdvan Şevki Karslı — Bilgisayar Mühendisi',
+    homeTitle: 'Rıdvan Şevki Karslı — Bilgisayar Mühendisi, İzmir',
     homeDescription:
-      'Java, Spring Boot, .NET ve React ile uçtan uca web uygulamaları geliştiren bilgisayar mühendisi. İzmir.',
+      'Rıdvan Şevki Karslı (Rıdvan Karslı), İzmir’de Java, Spring Boot, .NET ve React ile full stack web uygulamaları geliştiren bilgisayar mühendisi.',
+    aboutDescription:
+      'Rıdvan Şevki Karslı’nın deneyimi, eğitimi ve teknik yetkinlikleri: Yaşar Bilgi, ENM Digital ve Yalın Otomasyon; Java, .NET ve React.',
+    projectsDescription:
+      'Rıdvan Şevki Karslı’nın açık kaynak projeleri: TAYERS, Sağlıktan Keşif, Sağlıktan, taneHesap, Carbovira ve TAMİ Ödeme SDK; Java, Python, .NET ve React.',
+    contactDescription:
+      'Rıdvan Şevki Karslı ile iletişim: e-posta, telefon, LinkedIn ve GitHub. İzmir, Türkiye.',
     aboutTitle: 'Hakkımda — Rıdvan Şevki Karslı',
     projectsTitle: 'Projeler — Rıdvan Şevki Karslı',
     contactTitle: 'İletişim — Rıdvan Şevki Karslı',
@@ -35,9 +41,9 @@ const tr = {
     status: 'Yaşar Bilgi’de yazılım geliştirme uzman yardımcısı',
   },
   home: {
-    headline: 'Rıdvan Şevki Karslı',
+    headline: 'Rıdvan Şevki Karslı — Bilgisayar Mühendisi',
     lead:
-      'İzmir’de yaşayan bir bilgisayar mühendisiyim. Yaşar Bilgi’de yazılım geliştirme ekibinde çalışıyorum. Java, .NET ve React ile full stack projeler geliştiriyorum.',
+      'Ben Rıdvan Şevki Karslı; İzmir’de yaşayan bir bilgisayar mühendisiyim. Yaşar Bilgi’de yazılım geliştirme ekibinde çalışıyorum. Java, .NET ve React ile full stack projeler geliştiriyorum.',
   },
   sections: {
     experience: 'Deneyim',
@@ -106,6 +112,36 @@ const tr = {
   ],
   projects: [
     {
+      name: 'TAYERS',
+      kind: 'Tahliye yolu risk analizi',
+      summary:
+        'Türkiye’deki her köy ve mahallenin dışarıya kaç bağımsız yolla bağlandığını ve bu yolların orman yangınına ne kadar açık olduğunu hesaplayıp 0–100 arası tahliye risk puanını haritada gösteren açık veri projesi.',
+      details: [
+        'Python 3.12 analiz motoru: OpenStreetMap, ESA WorldCover ve Copernicus DEM gibi açık verilerle çıkış yolu ve yangın maruziyeti hesabı, sonuçlar PostgreSQL/PostGIS’e yazılıyor',
+        'Java 21 ve Spring Boot ile REST API, şema yönetimi Flyway ile',
+        'Next.js, MapLibre ve PMTiles ile harita arayüzü; sistem Docker Compose ile tek komutla ayağa kalkıyor',
+      ],
+      stack: ['Python', 'Java', 'Spring Boot', 'PostgreSQL', 'PostGIS', 'Next.js', 'MapLibre'],
+      repo: 'https://github.com/ridvanKarsli/tayers',
+    },
+    {
+      name: 'Sağlıktan Keşif',
+      kind: 'İlaç yeniden konumlandırma platformu',
+      summary:
+        'Bilimsel makaleleri ve klinik çalışma kayıtlarını analiz ederek, bugün kullanılan ilaçlar arasından belirli bir hastalıkta henüz denenmemiş ama umut vadeden adayları bulan ve sıralayan platform.',
+      details: [
+        'PubMed, ChEMBL, Open Targets, STRING ve ClinicalTrials.gov verilerinden kanıt kanalları; sıralama şeffaf bir lojistik modelle, dil modeli kullanılmadan',
+        'Python, FastAPI, SQLAlchemy ve Alembic ile Clean Architecture REST API; Redis/RQ iş kuyruğu ve PostgreSQL',
+        'Yöntem geçmişe dönük, zaman dilimli testlerle ölçülüyor; her aday için kaynaklı “neden bu ilaç?” açıklaması üretiliyor',
+        'React 18 ve TypeScript arayüz: aday tabloları, kanıt zinciri, canlı analiz takibi ve rol bazlı yetki',
+      ],
+      stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'React', 'TypeScript'],
+      repos: [
+        { label: 'API', url: 'https://github.com/ridvanKarsli/sagliktanKesifAPI' },
+        { label: 'arayüz', url: 'https://github.com/ridvanKarsli/sagliktanKesifWeb' },
+      ],
+    },
+    {
       name: 'Sağlıktan',
       kind: 'Sağlık topluluğu platformu',
       summary:
@@ -161,31 +197,6 @@ const tr = {
       stack: ['Java', 'Maven', 'JUnit'],
       repo: 'https://github.com/ridvanKarsli/tamiPaymentSdk',
     },
-    {
-      name: 'Blog platformu',
-      kind: 'Yönetim panelli blog',
-      summary:
-        'Yazı, kategori, etiket ve medya yönetimi olan; tam metin arama ve site haritası sunan kişisel blog altyapısı.',
-      details: [
-        'Spring Boot API, HttpOnly çerezde JWT',
-        'PostgreSQL tam metin arama, MinIO ile görsel depolama',
-        'Next.js arayüz, Docker Compose ve Nginx ile tek komutla kurulum',
-      ],
-      stack: ['Spring Boot', 'Next.js', 'PostgreSQL', 'MinIO', 'Docker'],
-      repo: 'https://github.com/ridvanKarsli/BlogBackend',
-    },
-    {
-      name: 'Mollaoğlu İnşaat',
-      kind: 'Kurumsal web sitesi',
-      summary:
-        'Bir inşaat firması için kurumsal site: hizmetler, filtrelenebilir proje listesi, proje detayları, kariyer ve teklif formu.',
-      details: [
-        'React ve Vite, çok sayfalı yönlendirme',
-        'İçerik tek veri dosyasından yönetiliyor',
-      ],
-      stack: ['React', 'Vite', 'CSS'],
-      repo: 'https://github.com/ridvanKarsli/mollaogluins',
-    },
   ],
   projectsPage: {
     intro:
@@ -215,7 +226,7 @@ const tr = {
   about: {
     title: 'Hakkımda',
     paragraphs: [
-      'İzmir’de yaşıyorum ve Eylül 2026’dan bu yana Yaşar Bilgi’de yazılım geliştirme uzman yardımcısı olarak çalışıyorum.',
+      'Ben Rıdvan Şevki Karslı. İzmir’de yaşıyorum ve Eylül 2026’dan bu yana Yaşar Bilgi’de yazılım geliştirme uzman yardımcısı olarak çalışıyorum.',
       'Backend tarafında Java/Spring Boot ve .NET, arayüz tarafında React, TypeScript ve Next.js kullanıyorum. Daha önce Kalem Web’de kurumsal web projelerinde, Yalın Otomasyon’da endüstriyel otomasyon yazılımlarında ve ENM Digital’de hem mobil hem backend tarafında çalıştım.',
       'Manisa Celal Bayar Üniversitesi’nde Bilgisayar Mühendisliği, Kütahya Dumlupınar Üniversitesi’nde Bilgisayar Programcılığı okudum.',
     ],
@@ -251,9 +262,15 @@ const tr = {
 
 const en = {
   meta: {
-    homeTitle: 'Rıdvan Şevki Karslı — Computer Engineer',
+    homeTitle: 'Rıdvan Şevki Karslı — Computer Engineer, Izmir',
     homeDescription:
-      'Computer engineer building end-to-end web applications with Java, Spring Boot, .NET and React. Based in Izmir, Turkey.',
+      'Rıdvan Şevki Karslı (Rıdvan Karslı) is a computer engineer in Izmir, Turkey, building full stack web applications with Java, Spring Boot, .NET and React.',
+    aboutDescription:
+      'Experience, education and technical skills of Rıdvan Şevki Karslı: Yaşar Bilgi, ENM Digital and Yalın Otomasyon; Java, .NET and React.',
+    projectsDescription:
+      'Open source projects by Rıdvan Şevki Karslı: TAYERS, Sağlıktan Keşif, Sağlıktan, taneHesap, Carbovira and the TAMİ Payment SDK, built with Java, Python, .NET and React.',
+    contactDescription:
+      'Contact Rıdvan Şevki Karslı by email, phone, LinkedIn or GitHub. Based in Izmir, Turkey.',
     aboutTitle: 'About — Rıdvan Şevki Karslı',
     projectsTitle: 'Projects — Rıdvan Şevki Karslı',
     contactTitle: 'Contact — Rıdvan Şevki Karslı',
@@ -276,9 +293,9 @@ const en = {
     status: 'Assistant software development specialist at Yaşar Bilgi',
   },
   home: {
-    headline: 'Rıdvan Şevki Karslı',
+    headline: 'Rıdvan Şevki Karslı — Computer Engineer',
     lead:
-      'I’m a computer engineer based in Izmir, working in the software development team at Yaşar Bilgi. I build full stack projects with Java, .NET and React.',
+      'I’m Rıdvan Şevki Karslı, a computer engineer based in Izmir, working in the software development team at Yaşar Bilgi. I build full stack projects with Java, .NET and React.',
   },
   sections: {
     experience: 'Experience',
@@ -346,6 +363,36 @@ const en = {
   ],
   projects: [
     {
+      name: 'TAYERS',
+      kind: 'Evacuation route risk analysis',
+      summary:
+        'An open data project that works out how many independent roads lead out of every village and neighbourhood in Turkey, how exposed those roads are to forest fire, and shows the resulting 0–100 evacuation risk score on a map.',
+      details: [
+        'Python 3.12 analysis engine computing exits and fire exposure from open data such as OpenStreetMap, ESA WorldCover and Copernicus DEM, writing results to PostgreSQL/PostGIS',
+        'REST API with Java 21 and Spring Boot, schema managed with Flyway',
+        'Map interface with Next.js, MapLibre and PMTiles; the whole system starts with one Docker Compose command',
+      ],
+      stack: ['Python', 'Java', 'Spring Boot', 'PostgreSQL', 'PostGIS', 'Next.js', 'MapLibre'],
+      repo: 'https://github.com/ridvanKarsli/tayers',
+    },
+    {
+      name: 'Sağlıktan Keşif',
+      kind: 'Drug repurposing platform',
+      summary:
+        'A platform that analyses scientific papers and clinical trial records to find and rank drugs already in use that have not yet been tried for a given disease but look promising.',
+      details: [
+        'Evidence channels from PubMed, ChEMBL, Open Targets, STRING and ClinicalTrials.gov, ranked by a transparent logistic model with no language model involved',
+        'Clean Architecture REST API with Python, FastAPI, SQLAlchemy and Alembic; Redis/RQ job queue and PostgreSQL',
+        'The method is measured with retrospective, time-sliced tests; every candidate gets a sourced “why this drug?” explanation',
+        'React 18 and TypeScript client: candidate tables, evidence chains, live analysis tracking and role-based access',
+      ],
+      stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'React', 'TypeScript'],
+      repos: [
+        { label: 'API', url: 'https://github.com/ridvanKarsli/sagliktanKesifAPI' },
+        { label: 'front end', url: 'https://github.com/ridvanKarsli/sagliktanKesifWeb' },
+      ],
+    },
+    {
       name: 'Sağlıktan',
       kind: 'Health community platform',
       summary:
@@ -401,28 +448,6 @@ const en = {
       stack: ['Java', 'Maven', 'JUnit'],
       repo: 'https://github.com/ridvanKarsli/tamiPaymentSdk',
     },
-    {
-      name: 'Blog platform',
-      kind: 'Blog with admin panel',
-      summary:
-        'A personal blog engine with post, category, tag and media management, full-text search and a sitemap.',
-      details: [
-        'Spring Boot API with JWT in an HttpOnly cookie',
-        'PostgreSQL full-text search, image storage on MinIO',
-        'Next.js front end, one-command setup with Docker Compose and Nginx',
-      ],
-      stack: ['Spring Boot', 'Next.js', 'PostgreSQL', 'MinIO', 'Docker'],
-      repo: 'https://github.com/ridvanKarsli/BlogBackend',
-    },
-    {
-      name: 'Mollaoğlu İnşaat',
-      kind: 'Company website',
-      summary:
-        'Website for a construction firm: services, a filterable project list, project pages, careers and a quote form.',
-      details: ['React and Vite with multi-page routing', 'All content managed from a single data file'],
-      stack: ['React', 'Vite', 'CSS'],
-      repo: 'https://github.com/ridvanKarsli/mollaogluins',
-    },
   ],
   projectsPage: {
     intro:
@@ -452,7 +477,7 @@ const en = {
   about: {
     title: 'About',
     paragraphs: [
-      'I live in Izmir and have been working at Yaşar Bilgi as an assistant software development specialist since September 2026.',
+      'I’m Rıdvan Şevki Karslı. I live in Izmir and have been working at Yaşar Bilgi as an assistant software development specialist since September 2026.',
       'On the backend I use Java/Spring Boot and .NET; on the front end React, TypeScript and Next.js. Before this I worked on corporate web projects at Kalem Web, industrial automation software at Yalın Otomasyon, and both mobile and backend at ENM Digital.',
       'I studied Computer Engineering at Manisa Celal Bayar University and Computer Programming at Kütahya Dumlupınar University.',
     ],

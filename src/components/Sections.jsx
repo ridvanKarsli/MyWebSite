@@ -47,12 +47,20 @@ export function Experience() {
   );
 }
 
+// Bir projenin tek deposu (repo) ya da API ve arayüz gibi birden fazla deposu (repos) olabilir.
+// eslint-disable-next-line react-refresh/only-export-components
+export function repositories(project) {
+  return project.repos || [{ url: project.repo }];
+}
+
 export function ProjectEntry({ project, detailed = false }) {
   const { t } = useLanguage();
+  // Projeler sayfasında h1'in hemen altında olduğu için h2, ana sayfada bir bölümün içinde olduğu için h3.
+  const Heading = detailed ? 'h2' : 'h3';
   return (
     <article className="project">
       <div className="project__name">
-        <h3>{project.name}</h3>
+        <Heading>{project.name}</Heading>
         <p className="project__kind">{project.kind}</p>
       </div>
       <div className="project__body">
@@ -77,10 +85,12 @@ export function ProjectEntry({ project, detailed = false }) {
               <ExternalIcon />
             </a>
           )}
-          <a className="text-link" href={project.repo} target="_blank" rel="noreferrer">
-            {t.projectsPage.repo}
-            <ExternalIcon />
-          </a>
+          {repositories(project).map((r) => (
+            <a key={r.url} className="text-link" href={r.url} target="_blank" rel="noreferrer">
+              {r.label ? `${t.projectsPage.repo} (${r.label})` : t.projectsPage.repo}
+              <ExternalIcon />
+            </a>
+          ))}
         </p>
       </div>
     </article>
@@ -88,13 +98,13 @@ export function ProjectEntry({ project, detailed = false }) {
 }
 
 export function SelectedProjects() {
-  const { t } = useLanguage();
+  const { t, path } = useLanguage();
   return (
     <Section
       id="projects"
       title={t.sections.projects}
       action={
-        <Link className="text-link" to="/projects">
+        <Link className="text-link" to={path('/projects')}>
           {t.sections.allProjects}
         </Link>
       }

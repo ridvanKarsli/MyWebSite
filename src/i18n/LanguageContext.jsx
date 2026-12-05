@@ -1,36 +1,15 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useMemo } from 'react';
 import { content } from './content';
+import { localizePath } from './paths';
 
-const STORAGE_KEY = 'site-language';
 const LanguageContext = createContext(null);
 
-function initialLanguage() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'tr' || saved === 'en') return saved;
-  } catch {
-    // depolama kapalıysa tarayıcı diline göre devam et
-  }
-  return navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en';
-}
-
-export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState(initialLanguage);
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-    try {
-      localStorage.setItem(STORAGE_KEY, language);
-    } catch {
-      // yok say
-    }
-  }, [language]);
-
+export function LanguageProvider({ language, children }) {
   const value = useMemo(
     () => ({
       language,
       t: content[language],
-      toggleLanguage: () => setLanguage((l) => (l === 'tr' ? 'en' : 'tr')),
+      path: (p) => localizePath(p, language),
     }),
     [language],
   );

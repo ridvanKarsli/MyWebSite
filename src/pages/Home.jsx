@@ -6,7 +6,7 @@ export default function Home() {
   const { t } = useLanguage();
   return (
     <>
-      <Seo title={t.meta.homeTitle} path="/" />
+      <Seo title={t.meta.homeTitle} description={t.meta.homeDescription} path="/" />
 
       <section className="intro" aria-labelledby="intro-title">
         <h1 id="intro-title" className="visually-hidden">

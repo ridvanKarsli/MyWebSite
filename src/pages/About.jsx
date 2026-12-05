@@ -6,7 +6,13 @@ export default function About() {
   const { t } = useLanguage();
   return (
     <>
-      <Seo title={t.meta.aboutTitle} path="/about" />
+      <Seo
+        title={t.meta.aboutTitle}
+        description={t.meta.aboutDescription}
+        path="/about"
+        type="ProfilePage"
+        label={t.nav.about}
+      />
       <section className="page-head">
         <h1>{t.about.title}</h1>
         <div className="prose">

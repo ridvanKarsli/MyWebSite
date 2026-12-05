@@ -252,6 +252,7 @@ a:hover {
   background: transparent;
   color: var(--on-dark-muted);
   font: 500 0.875rem var(--font-sans);
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -500,6 +501,7 @@ h3 {
   border-top: 0;
 }
 
+.project__name h2,
 .project__name h3 {
   font-size: 1.0625rem;
 }

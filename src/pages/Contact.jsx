@@ -78,7 +78,13 @@ export default function Contact() {
 
   return (
     <>
-      <Seo title={t.meta.contactTitle} path="/contact" />
+      <Seo
+        title={t.meta.contactTitle}
+        description={t.meta.contactDescription}
+        path="/contact"
+        type="ContactPage"
+        label={t.nav.contact}
+      />
       <section className="page-head">
         <h1>{c.title}</h1>
         <p className="page-head__intro">{c.intro}</p>
